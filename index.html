@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpaceX IPO Tracker · SPCX</title>
+
+<link rel="stylesheet" href="project/_ds/space-design-system-995a6ea5-89a3-49b2-a155-fbb49739eb9a/tokens/fonts.css">
+<link rel="stylesheet" href="project/_ds/space-design-system-995a6ea5-89a3-49b2-a155-fbb49739eb9a/tokens/colors.css">
+<link rel="stylesheet" href="project/_ds/space-design-system-995a6ea5-89a3-49b2-a155-fbb49739eb9a/tokens/accents.css">
+<link rel="stylesheet" href="project/_ds/space-design-system-995a6ea5-89a3-49b2-a155-fbb49739eb9a/tokens/typography.css">
+<link rel="stylesheet" href="project/_ds/space-design-system-995a6ea5-89a3-49b2-a155-fbb49739eb9a/tokens/spacing.css">
+<link rel="stylesheet" href="project/_ds/space-design-system-995a6ea5-89a3-49b2-a155-fbb49739eb9a/tokens/base.css">
+<link rel="stylesheet" href="project/_ds/space-design-system-995a6ea5-89a3-49b2-a155-fbb49739eb9a/tokens/components.css">
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+<script src="project/_ds/space-design-system-995a6ea5-89a3-49b2-a155-fbb49739eb9a/_ds_bundle.js"></script>
+
+<style>
+  /* ---- Starfield atmosphere (CSS, no image needed) ----------- */
+  html, body { margin: 0; background: var(--bg-app); }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; right: 0;
+    width: 700px; height: 500px;
+    background:
+      radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,0.55) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 28% 9%, rgba(255,255,255,0.45) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 22%, rgba(255,255,255,0.35) 0%, transparent 100%),
+      radial-gradient(1px 1px at 63% 5%, rgba(255,255,255,0.55) 0%, transparent 100%),
+      radial-gradient(2px 2px at 78% 14%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 30%, rgba(255,255,255,0.45) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 95% 7%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 6% 42%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 19% 55%, rgba(255,255,255,0.25) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 35% 38%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 52% 48%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 35%, rgba(255,255,255,0.25) 0%, transparent 100%),
+      radial-gradient(2px 2px at 82% 52%, rgba(255,255,255,0.15) 0%, transparent 100%),
+      radial-gradient(1px 1px at 91% 44%, rgba(255,255,255,0.35) 0%, transparent 100%),
+      radial-gradient(1px 1px at 4% 68%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 24% 72%, rgba(255,255,255,0.15) 0%, transparent 100%),
+      radial-gradient(1px 1px at 41% 65%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 58% 78%, rgba(255,255,255,0.15) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 62%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 86% 70%, rgba(255,255,255,0.12) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: var(--sp-6, 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* ---- Header ------------------------------------------------ */
+  .hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 4px 0 8px;
+  }
+  .hd-left, .hd-right { display: flex; align-items: center; gap: 16px; }
+  .hd-divider { width: 1px; height: 32px; background: var(--border-default); }
+  .hd-title-block { display: flex; flex-direction: column; gap: 2px; }
+  .hd-title {
+    margin: 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-strong);
+  }
+  .hd-price { display: flex; flex-direction: column; gap: 2px; align-items: flex-end; }
+  .hd-price-value {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-strong);
+    line-height: 1.1;
+  }
+
+  /* ---- Countdown --------------------------------------------- */
+  .cd { display: flex; flex-direction: column; gap: 2px; min-width: 196px; }
+  .cd-eyebrow { color: var(--text-muted); }
+  .cd-value {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    color: var(--space-accent);
+    text-shadow: 0 0 24px var(--space-accent-soft);
+  }
+
+  /* ---- Timeline ----------------------------------------------- */
+  .tl {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(136px, 1fr);
+    gap: 0 12px;
+    overflow-x: auto;
+    padding: 20px 20px 18px;
+    position: relative;
+  }
+  .tl-item { display: flex; flex-direction: column; gap: 5px; position: relative; padding-top: 18px; }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    top: 5px; left: 0; right: -12px;
+    height: 1px;
+    background: var(--border-default);
+  }
+  .tl-item:last-child::before { right: 0; }
+  .tl-dot {
+    position: absolute;
+    top: 0; left: 0;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    border: 1px solid var(--space-ink-900);
+  }
+  .tl-today .tl-dot { background: var(--space-accent); box-shadow: 0 0 0 3px var(--space-accent-soft), 0 0 16px var(--space-accent-soft); }
+  .tl-next .tl-dot { background: var(--space-warn); }
+  .tl-future .tl-dot { background: transparent; border: 1.5px solid var(--text-faint); }
+  .tl-date { color: var(--text-muted); }
+  .tl-today .tl-date { color: var(--space-accent); }
+  .tl-title { font-size: 13px; font-weight: 600; color: var(--text-body); text-wrap: pretty; }
+  .tl-today .tl-title { color: var(--text-strong); }
+  .tl-desc { font-size: 12px; color: var(--text-muted); line-height: 1.45; text-wrap: pretty; }
+
+  /* ---- Middle row --------------------------------------------- */
+  .mid-row { display: grid; grid-template-columns: 7fr 5fr; gap: 16px; align-items: stretch; }
+  .card-meta { font-size: 11px; color: var(--text-muted); }
+  .sum-body p { margin: 0 0 8px; font-size: 14px; line-height: 1.6; color: var(--text-body); text-wrap: pretty; }
+  .sum-body p:last-child { margin-bottom: 0; }
+  .sum-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .agg-trend {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-soft);
+  }
+  .agg-trend-label { display: flex; flex-direction: column; gap: 4px; }
+  .agg-trend-value { font-size: 19px; font-weight: 600; color: var(--space-up); font-family: "Space Grotesk", sans-serif; }
+  .agg-trend-unit { font-size: 11px; font-weight: 400; color: var(--text-muted); font-family: "Archivo", sans-serif; }
+
+  /* ---- Sentiment bar ------------------------------------------ */
+  .sb { display: flex; flex-direction: column; gap: 10px; }
+  .sb-bar { display: flex; gap: 2px; height: 8px; border-radius: 3px; overflow: hidden; }
+  .sb-compact .sb-bar { height: 6px; }
+  .sb-bar .sb-pos { background: var(--space-up); }
+  .sb-bar .sb-neu { background: var(--space-fg-4); }
+  .sb-bar .sb-neg { background: var(--space-down); }
+  .sb-legend { display: flex; gap: 14px; flex-wrap: wrap; }
+  .sb-key { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-secondary); }
+  .sb-key b { font-weight: 600; color: var(--text-body); }
+  .sb-swatch { width: 7px; height: 7px; border-radius: 2px; display: inline-block; }
+  .sb-swatch.sb-pos { background: var(--space-up); }
+  .sb-swatch.sb-neu { background: var(--space-fg-4); }
+  .sb-swatch.sb-neg { background: var(--space-down); }
+
+  /* ---- Source grid --------------------------------------------- */
+  .src-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .src-sent { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .src-sent .sb { flex: 1; min-width: 0; }
+  .src-list {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .src-list li { border-top: 1px solid var(--border-soft); }
+  .src-link {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 0;
+    text-decoration: none;
+    transition: color 120ms var(--ease-out, ease-out);
+  }
+  .src-text { font-size: 13px; line-height: 1.45; color: var(--text-body); text-wrap: pretty; }
+  .src-meta { font-size: 11px; color: var(--text-muted); }
+  .src-arrow { color: var(--text-faint); transition: color 120ms var(--ease-out, ease-out); }
+  .src-link:hover .src-text { color: var(--text-strong); }
+  .src-link:hover .src-arrow { color: var(--space-accent); }
+  .src-note { margin: 10px 0 0; font-size: 11px; color: var(--text-muted); border-top: 1px solid var(--border-soft); padding-top: 10px; }
+
+  /* ---- Disclaimer banner --------------------------------------- */
+  .disclaimer-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: rgba(230, 179, 80, 0.06);
+    border: 1px solid rgba(230, 179, 80, 0.2);
+    border-radius: var(--radius-md);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .disclaimer-banner-icon {
+    flex-shrink: 0;
+    color: var(--space-warn);
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  /* ---- Footer --------------------------------------------------- */
+  .ft {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 8px 0 16px;
+    border-top: 1px solid var(--border-soft);
+  }
+  .ft p { margin: 0; font-size: 11px; color: var(--text-muted); }
+  .ft-disclaimer { max-width: 720px; text-wrap: pretty; }
+
+  /* ---- Responsive ----------------------------------------------- */
+  @media (max-width: 1160px) {
+    .src-grid { grid-template-columns: repeat(2, 1fr); }
+    .mid-row { grid-template-columns: 1fr; }
+    .sum-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .src-grid { grid-template-columns: 1fr; }
+    .hd { flex-direction: column; align-items: flex-start; }
+    .hd-right { width: 100%; justify-content: space-between; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- Tracker data (plain JS, no JSX) -->
+<script>
+// SpaceX IPO Tracker — data snapshot
+// All facts researched from public reporting. Re-research to refresh.
+// Sentiment mixes are directional editorial estimates, not a quantitative model.
+
+window.TRACKER_DATA = {
+  asOf: "Jun 11, 2026",
+  refreshNote: "Researched snapshot — ask to refresh anytime",
+
+  listing: {
+    ticker: "SPCX",
+    exchange: "Nasdaq",
+    price: "$135.00",
+    priceLabel: "Set price",
+    shares: "555.6M shares",
+    raise: "$75B raise",
+    valuation: "$1.8T valuation",
+    demand: "$250B+ demand · ~4× oversubscribed",
+    firstTrade: "2026-06-12T09:30:00-04:00"
+  },
+
+  events: [
+    { date: "Dec 2024", title: "$350B private valuation", desc: "Insider share sale values SpaceX at $350B", status: "past" },
+    { date: "Q1 2026", title: "xAI merger completed", desc: "SpaceX merges with Musk's AI venture xAI", status: "past" },
+    { date: "May 2026", title: "S-1 made public", desc: "Tesla mentioned 87 times in the filing", status: "past" },
+    { date: "Jun 2", title: "Roadshow begins", desc: "$135 set price · 555.6M shares · ~$75B raise", status: "past" },
+    { date: "Jun 10", title: "Institutional books close", desc: "Demand tops $250B, ~4× the shares available", status: "past" },
+    { date: "Jun 11", title: "Allocation day", desc: "Retail orders continue via select brokerages", status: "today" },
+    { date: "Jun 12", title: "Nasdaq debut · SPCX", desc: "$1.8T valuation — largest IPO on record", status: "next" },
+    { date: "Q3 2026 · est.", title: "First public earnings", desc: "First quarterly report as a public company", status: "future" },
+    { date: "Dec 2026 · est.", title: "Lock-up expiry", desc: "Typical 180-day lock-up window ends", status: "future" }
+  ],
+
+  summary: [
+    "Demand into Friday's Nasdaq debut is running roughly 4× the shares available — more than $250B in orders against a $75B raise, with up to 30% of the offering carved out for retail.",
+    "Valuation is the fault line: bulls see upside toward $165–330 a share on Starlink and orbital-AI growth; skeptics put fair value at less than half the $1.8T target.",
+    "Allocation finalizes today. SPCX begins trading tomorrow at Nasdaq open."
+  ],
+
+  aggregate: {
+    pos: 56, neu: 22, neg: 22,
+    trend: [44, 47, 46, 50, 52, 55, 54, 56],
+    note: "Directional estimate across all sources below — not a quantitative model"
+  },
+
+  sources: [
+    {
+      id: "news",
+      label: "News",
+      badge: { text: "Positive lean", tone: "up" },
+      mix: { pos: 62, neu: 26, neg: 12 },
+      trend: [50, 54, 52, 58, 60, 63, 61, 62],
+      items: [
+        { text: "Investor demand tops $250B — roughly 4× the shares available", source: "Bloomberg via Stocktwits · Jun 9", href: "https://stocktwits.com/news-articles/markets/equity/space-x-ipo-investors-placing-10-b-orders-retail-to-get-extended-access/cZ0U1zuR7RX" },
+        { text: "Largest IPO on record — $75B raise eclipses Aramco's $29.4B", source: "Stocktwits News · Jun 10", href: "https://stocktwits.com/news-articles/markets/equity/tsla-spacex-ipo-investors-selling-tesla-next-musk-trade/cZKTJrlR7cS" },
+        { text: "Institutional books closed Wednesday 4 p.m.; retail window extended", source: "Bloomberg via Stocktwits · Jun 9", href: "https://stocktwits.com/news-articles/markets/equity/space-x-ipo-investors-placing-10-b-orders-retail-to-get-extended-access/cZ0U1zuR7RX" },
+        { text: "How European retail investors can buy shares — and the risks", source: "Euronews · Jun 9", href: "https://www.euronews.com/business/2026/06/09/spacex-ipo-how-european-retail-investors-can-buy-shares-and-the-risks-to-be-aware-of" }
+      ]
+    },
+    {
+      id: "experts",
+      label: "Expert opinion",
+      badge: { text: "Split", tone: "warn" },
+      mix: { pos: 35, neu: 25, neg: 40 },
+      trend: [42, 40, 38, 36, 37, 35, 36, 35],
+      items: [
+        { text: "New Street's Ferragu sees ~22% upside; bull case $330 a share", source: "Yahoo Finance · Jun 10", href: "https://finance.yahoo.com/markets/stocks/articles/spacex-ipo-wall-street-bulls-235559932.html" },
+        { text: "Morningstar: worth less than half the stated $1.75T target", source: "CNBC via Stocktwits · Jun 9", href: "https://stocktwits.com/news-articles/markets/equity/spacex-prestocks-price-retail-traders-overvalued-stocktwits/cZ0vdjGR7Ga" },
+        { text: "Gary Black: “richly priced” — expects a Day-1 pop, would wait", source: "Stocktwits News · Jun 10", href: "https://stocktwits.com/news-articles/markets/equity/tsla-spacex-ipo-investors-selling-tesla-next-musk-trade/cZKTJrlR7cS" },
+        { text: "ARK models $2.5T enterprise value by 2030; $3.1T bull case", source: "Stocktwits News · Jun 10", href: "https://stocktwits.com/news-articles/markets/equity/tsla-spacex-ipo-investors-selling-tesla-next-musk-trade/cZKTJrlR7cS" },
+        { text: "Eisman and Chanos flag the capex-heavy AI pivot", source: "Yahoo Finance · Jun 10", href: "https://finance.yahoo.com/markets/stocks/articles/spacex-ipo-wall-street-bulls-235559932.html" }
+      ]
+    },
+    {
+      id: "reddit",
+      label: "Reddit",
+      badge: { text: "Mixed", tone: "neutral" },
+      mix: { pos: 45, neu: 25, neg: 30 },
+      trend: [40, 44, 42, 46, 44, 47, 45, 45],
+      note: "Discussion themes — no per-post metrics available",
+      items: [
+        { text: "Retail carve-out (up to 30% of offering) drives access threads", source: "r/wallstreetbets", href: "https://www.reddit.com/r/wallstreetbets/search/?q=SpaceX%20IPO" },
+        { text: "Valuation megathreads split bulls against bubble warnings", source: "r/stocks", href: "https://www.reddit.com/r/stocks/search/?q=SpaceX%20IPO" },
+        { text: "Tesla–SpaceX merger speculation spills across investing subs", source: "r/SpaceXLounge", href: "https://www.reddit.com/r/SpaceXLounge/search/?q=IPO" }
+      ]
+    },
+    {
+      id: "stocktwits",
+      label: "Stocktwits",
+      badge: { text: "Extremely bullish", tone: "up" },
+      mix: { pos: 84, neu: 8, neg: 8 },
+      trend: [60, 70, 66, 76, 80, 86, 83, 84],
+      items: [
+        { text: "Retail sentiment “extremely bullish”; message volume “extremely high”", source: "Stocktwits · Jun 9", href: "https://stocktwits.com/news-articles/markets/equity/space-x-ipo-investors-placing-10-b-orders-retail-to-get-extended-access/cZ0U1zuR7RX" },
+        { text: "Pre-IPO contracts traded near $688 — a 400%+ premium called “overpriced”", source: "Stocktwits · Jun 9", href: "https://stocktwits.com/news-articles/markets/equity/spacex-prestocks-price-retail-traders-overvalued-stocktwits/cZ0vdjGR7Ga" },
+        { text: "Users want a separate index for sky-high SpaceX / OpenAI / Anthropic IPOs", source: "Stocktwits · Jun 9", href: "https://stocktwits.com/news-articles/markets/equity/space-x-ipo-investors-placing-10-b-orders-retail-to-get-extended-access/cZ0U1zuR7RX" }
+      ]
+    },
+    {
+      id: "other",
+      label: "Other credible sources",
+      badge: { text: "Neutral", tone: "neutral" },
+      mix: { pos: 50, neu: 35, neg: 15 },
+      trend: [46, 48, 47, 50, 49, 51, 50, 50],
+      items: [
+        { text: "Yardeni: “AI-3” IPOs won’t drain market liquidity", source: "Yardeni Research · Jun 2", href: "https://stocktwits.com/news-articles/markets/equity/spacex-openai-anthropic-ipos-market-liquidity-fears/cZ0iqHbRevy" },
+        { text: "Only ~4.3% of shares floated — index funds may scramble for SPCX", source: "Yardeni Research · Jun 2", href: "https://stocktwits.com/news-articles/markets/equity/spacex-openai-anthropic-ipos-market-liquidity-fears/cZ0iqHbRevy" },
+        { text: "Wolfe Research: Tesla–SpaceX merger thesis “increasingly mainstream”", source: "Wolfe via Stocktwits · Jun 9", href: "https://stocktwits.com/news-articles/markets/equity/tsla-spacex-merger-analyst-tesla-holders-deal-within-a-year/cZ06PtoR7Ry" }
+      ]
+    },
+    {
+      id: "all",
+      label: "All sources",
+      badge: { text: "Aggregate", tone: "accent" },
+      mix: { pos: 56, neu: 22, neg: 22 },
+      trend: [44, 47, 46, 50, 52, 55, 54, 56],
+      note: "Weighted blend of the five modules above",
+      items: [
+        { text: "Demand and retail enthusiasm carry the positive read", source: "News · Stocktwits", href: "https://stocktwits.com/news-articles/markets/equity/space-x-ipo-investors-placing-10-b-orders-retail-to-get-extended-access/cZ0U1zuR7RX" },
+        { text: "Valuation skepticism concentrated among analysts and short sellers", source: "Experts", href: "https://finance.yahoo.com/markets/stocks/articles/spacex-ipo-wall-street-bulls-235559932.html" },
+        { text: "Tesla–SpaceX merger chatter is the fastest-growing side story", source: "Experts · Reddit", href: "https://stocktwits.com/news-articles/markets/equity/tsla-spacex-merger-analyst-tesla-holders-deal-within-a-year/cZ06PtoR7Ry" }
+      ]
+    }
+  ],
+
+  disclaimer: "Information is aggregated from public sources and does not constitute financial advice. Sentiment figures are directional editorial estimates, not a quantitative model."
+};
+</script>
+
+<!-- Tweaks panel — inlined so Babel can compile it without a network fetch -->
+<script type="text/babel">
+// @ds-adherence-ignore -- omelette starter scaffold
+
+const __TWEAKS_STYLE = `
+  .twk-panel{position:fixed;right:16px;bottom:16px;z-index:2147483646;width:280px;
+    max-height:calc(100vh - 32px);display:flex;flex-direction:column;
+    transform:scale(var(--dc-inv-zoom,1));transform-origin:bottom right;
+    background:rgba(250,249,247,.78);color:#29261b;
+    -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+    border:.5px solid rgba(255,255,255,.6);border-radius:14px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 40px rgba(0,0,0,.18);
+    font:11.5px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;overflow:hidden}
+  .twk-hd{display:flex;align-items:center;justify-content:space-between;
+    padding:10px 8px 10px 14px;cursor:move;user-select:none}
+  .twk-hd b{font-size:12px;font-weight:600;letter-spacing:.01em}
+  .twk-x{appearance:none;border:0;background:transparent;color:rgba(41,38,27,.55);
+    width:22px;height:22px;border-radius:6px;cursor:default;font-size:13px;line-height:1}
+  .twk-x:hover{background:rgba(0,0,0,.06);color:#29261b}
+  .twk-body{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px;
+    overflow-y:auto;overflow-x:hidden;min-height:0;
+    scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.15) transparent}
+  .twk-row{display:flex;flex-direction:column;gap:5px}
+  .twk-row-h{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .twk-lbl{display:flex;justify-content:space-between;align-items:baseline;color:rgba(41,38,27,.72)}
+  .twk-lbl>span:first-child{font-weight:500}
+  .twk-sect{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:rgba(41,38,27,.45);padding:10px 0 0}
+  .twk-sect:first-child{padding-top:0}
+  .twk-toggle{position:relative;width:32px;height:18px;border:0;border-radius:999px;
+    background:rgba(0,0,0,.15);transition:background .15s;cursor:default;padding:0}
+  .twk-toggle[data-on="1"]{background:#34c759}
+  .twk-toggle i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+  .twk-toggle[data-on="1"] i{transform:translateX(14px)}
+  .twk-chips{display:flex;gap:6px}
+  .twk-chip{position:relative;appearance:none;flex:1;min-width:0;height:46px;
+    padding:0;border:0;border-radius:6px;overflow:hidden;cursor:default;
+    box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.06);
+    transition:transform .12s cubic-bezier(.3,.7,.4,1),box-shadow .12s}
+  .twk-chip:hover{transform:translateY(-1px);
+    box-shadow:0 0 0 .5px rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.12)}
+  .twk-chip[data-on="1"]{box-shadow:0 0 0 1.5px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.15)}
+  .twk-chip svg{position:absolute;top:6px;left:6px;width:13px;height:13px;
+    filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+`;
+
+function useTweaks(defaults) {
+  const [values, setValues] = React.useState(defaults);
+  const setTweak = React.useCallback((keyOrEdits, val) => {
+    const edits = typeof keyOrEdits === 'object' && keyOrEdits !== null
+      ? keyOrEdits : { [keyOrEdits]: val };
+    setValues((prev) => ({ ...prev, ...edits }));
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits }, '*');
+    window.dispatchEvent(new CustomEvent('tweakchange', { detail: edits }));
+  }, []);
+  return [values, setTweak];
+}
+
+function TweaksPanel({ title = 'Tweaks', children }) {
+  const [open, setOpen] = React.useState(false);
+  const dragRef = React.useRef(null);
+  const offsetRef = React.useRef({ x: 16, y: 16 });
+  const PAD = 16;
+
+  const clampToViewport = React.useCallback(() => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const w = panel.offsetWidth, h = panel.offsetHeight;
+    const maxRight = Math.max(PAD, window.innerWidth - w - PAD);
+    const maxBottom = Math.max(PAD, window.innerHeight - h - PAD);
+    offsetRef.current = {
+      x: Math.min(maxRight, Math.max(PAD, offsetRef.current.x)),
+      y: Math.min(maxBottom, Math.max(PAD, offsetRef.current.y)),
+    };
+    panel.style.right = offsetRef.current.x + 'px';
+    panel.style.bottom = offsetRef.current.y + 'px';
+  }, []);
+
+  React.useEffect(() => {
+    if (!open) return;
+    clampToViewport();
+    const ro = new ResizeObserver(clampToViewport);
+    ro.observe(document.documentElement);
+    return () => ro.disconnect();
+  }, [open, clampToViewport]);
+
+  React.useEffect(() => {
+    const onMsg = (e) => {
+      const t = e?.data?.type;
+      if (t === '__activate_edit_mode') setOpen(true);
+      else if (t === '__deactivate_edit_mode') setOpen(false);
+    };
+    window.addEventListener('message', onMsg);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  const dismiss = () => {
+    setOpen(false);
+    window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+  };
+
+  const onDragStart = (e) => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const r = panel.getBoundingClientRect();
+    const sx = e.clientX, sy = e.clientY;
+    const startRight = window.innerWidth - r.right;
+    const startBottom = window.innerHeight - r.bottom;
+    const move = (ev) => {
+      offsetRef.current = {
+        x: startRight - (ev.clientX - sx),
+        y: startBottom - (ev.clientY - sy),
+      };
+      clampToViewport();
+    };
+    const up = () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+    };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+  };
+
+  if (!open) return null;
+  return (
+    <>
+      <style>{__TWEAKS_STYLE}</style>
+      <div ref={dragRef} className="twk-panel"
+           style={{ right: offsetRef.current.x, bottom: offsetRef.current.y }}>
+        <div className="twk-hd" onMouseDown={onDragStart}>
+          <b>{title}</b>
+          <button className="twk-x" aria-label="Close tweaks"
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={dismiss}>✕</button>
+        </div>
+        <div className="twk-body">{children}</div>
+      </div>
+    </>
+  );
+}
+
+function TweakSection({ label }) {
+  return <div className="twk-sect">{label}</div>;
+}
+
+function TweakToggle({ label, value, onChange }) {
+  return (
+    <div className="twk-row twk-row-h">
+      <div className="twk-lbl"><span>{label}</span></div>
+      <button type="button" className="twk-toggle" data-on={value ? '1' : '0'}
+              role="switch" aria-checked={!!value}
+              onClick={() => onChange(!value)}><i /></button>
+    </div>
+  );
+}
+
+function __twkIsLight(hex) {
+  const h = String(hex).replace('#', '');
+  const x = h.length === 3 ? h.replace(/./g, (c) => c + c) : h.padEnd(6, '0');
+  const n = parseInt(x.slice(0, 6), 16);
+  if (Number.isNaN(n)) return true;
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return r * 299 + g * 587 + b * 114 > 148000;
+}
+
+const __TwkCheck = ({ light }) => (
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <path d="M3 7.2 5.8 10 11 4.2" fill="none" strokeWidth="2.2"
+          strokeLinecap="round" strokeLinejoin="round"
+          stroke={light ? 'rgba(0,0,0,.78)' : '#fff'} />
+  </svg>
+);
+
+function TweakColor({ label, value, options, onChange }) {
+  const key = (o) => String(JSON.stringify(o)).toLowerCase();
+  const cur = key(value);
+  return (
+    <div className="twk-row">
+      <div className="twk-lbl"><span>{label}</span></div>
+      <div className="twk-chips" role="radiogroup">
+        {options.map((o, i) => {
+          const colors = Array.isArray(o) ? o : [o];
+          const [hero] = colors;
+          const on = key(o) === cur;
+          return (
+            <button key={i} type="button" className="twk-chip" role="radio"
+                    aria-checked={on} data-on={on ? '1' : '0'}
+                    style={{ background: hero }}
+                    onClick={() => onChange(o)}>
+              {on && <__TwkCheck light={__twkIsLight(hero)} />}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { useTweaks, TweaksPanel, TweakSection, TweakToggle, TweakColor });
+</script>
+
+<!-- Tracker UI components — inlined -->
+<script type="text/babel">
+const { Card, Badge, Sparkline, Stat } = window.SpaceDesignSystem_995a6e;
+const { useState, useEffect } = React;
+
+function pad2(n) { return String(n).padStart(2, "0"); }
+
+function Countdown({ target }) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const diff = new Date(target).getTime() - now;
+  let body;
+  if (diff <= 0) {
+    body = <span className="cd-value tnum">Listed · trading live</span>;
+  } else {
+    const s = Math.floor(diff / 1000);
+    const days = Math.floor(s / 86400);
+    const hh = Math.floor((s % 86400) / 3600);
+    const mm = Math.floor((s % 3600) / 60);
+    const ss = s % 60;
+    body = (
+      <span className="cd-value tnum">
+        T&#8722;{days > 0 ? days + "D " : ""}{pad2(hh)}:{pad2(mm)}:{pad2(ss)}
+      </span>
+    );
+  }
+  return (
+    <div className="cd">
+      <span className="eyebrow cd-eyebrow">First trade · Jun 12, 9:30 ET</span>
+      {body}
+    </div>
+  );
+}
+
+function Timeline({ events }) {
+  return (
+    <div className="tl" role="list">
+      {events.map(function (ev, i) {
+        return (
+          <div className={"tl-item tl-" + ev.status} role="listitem" key={i}>
+            <span className="tl-dot"></span>
+            <span className="tl-date eyebrow">{ev.date}</span>
+            <span className="tl-title">{ev.title}</span>
+            <span className="tl-desc">{ev.desc}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function SentimentBar({ mix, compact }) {
+  return (
+    <div className={"sb" + (compact ? " sb-compact" : "")}>
+      <div className="sb-bar" aria-hidden="true">
+        <span className="sb-pos" style={{ flexGrow: mix.pos }}></span>
+        <span className="sb-neu" style={{ flexGrow: mix.neu }}></span>
+        <span className="sb-neg" style={{ flexGrow: mix.neg }}></span>
+      </div>
+      <div className="sb-legend">
+        <span className="sb-key"><i className="sb-swatch sb-pos"></i>Positive <b className="tnum">{mix.pos}</b></span>
+        <span className="sb-key"><i className="sb-swatch sb-neu"></i>Neutral <b className="tnum">{mix.neu}</b></span>
+        <span className="sb-key"><i className="sb-swatch sb-neg"></i>Negative <b className="tnum">{mix.neg}</b></span>
+      </div>
+    </div>
+  );
+}
+
+function SourceCard({ source, animate }) {
+  return (
+    <Card
+      title={source.label}
+      actions={<Badge tone={source.badge.tone}>{source.badge.text}</Badge>}
+      className="src-card"
+    >
+      <div className="src-sent">
+        <SentimentBar mix={source.mix} compact />
+        <Sparkline data={source.trend} width={96} height={26} tone="auto" animate={animate} />
+      </div>
+      <ul className="src-list">
+        {source.items.map(function (item, i) {
+          return (
+            <li key={i}>
+              <a className="src-link" href={item.href} target="_blank" rel="noopener noreferrer">
+                <span className="src-text">{item.text}</span>
+                <span className="src-meta">{item.source} <span className="src-arrow">&#8594;</span></span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      {source.note ? <p className="src-note">{source.note}</p> : null}
+    </Card>
+  );
+}
+
+Object.assign(window, { Countdown, Timeline, SentimentBar, SourceCard });
+</script>
+
+<!-- App shell — inlined -->
+<script type="text/babel">
+const DS = window.SpaceDesignSystem_995a6e;
+const D = window.TRACKER_DATA;
+
+const ACCENT_THEMES = {
+  "#5b8def": "",
+  "#3cc9a7": "ion",
+  "#d9a84e": "solar",
+  "#9b8cf0": "nebula"
+};
+
+const TWEAK_DEFAULTS = {
+  accent: "#5b8def",
+  animateCharts: true
+};
+
+function App() {
+  const { Card, Badge, Stat, Sparkline, Logo } = DS;
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  React.useEffect(() => {
+    const theme = ACCENT_THEMES[String(t.accent).toLowerCase()] ?? "";
+    if (theme) document.documentElement.setAttribute("data-accent", theme);
+    else document.documentElement.removeAttribute("data-accent");
+  }, [t.accent]);
+
+  return (
+    <div className="page">
+      {/* Header */}
+      <header className="hd">
+        <div className="hd-left">
+          <Logo size={22} />
+          <span className="hd-divider"></span>
+          <div className="hd-title-block">
+            <span className="eyebrow">Mission control</span>
+            <h1 className="hd-title">SpaceX IPO tracker</h1>
+          </div>
+          <Badge tone="warn">T&#8722;1 to listing</Badge>
+        </div>
+        <div className="hd-right">
+          <div className="hd-price">
+            <span className="eyebrow">{D.listing.priceLabel} · {D.listing.exchange} · {D.listing.ticker}</span>
+            <span className="hd-price-value tnum">{D.listing.price}</span>
+          </div>
+          <span className="hd-divider"></span>
+          <Countdown target={D.listing.firstTrade} />
+        </div>
+      </header>
+
+      {/* Disclaimer */}
+      <div className="disclaimer-banner">
+        <span className="disclaimer-banner-icon">⚠</span>
+        <span>Not financial advice — this is a fun exploratory project. Sentiment numbers are editorial estimates from public reporting, not a quantitative model.</span>
+      </div>
+
+      {/* Timeline */}
+      <Card title="Key event timeline" actions={<Badge tone="outline">Dec 2024 &#8594; Dec 2026</Badge>} pad={false}>
+        <Timeline events={D.events} />
+      </Card>
+
+      {/* Summary + Sentiment */}
+      <div className="mid-row">
+        <Card title="Executive summary" actions={<span className="card-meta">Updated {D.asOf} · {D.refreshNote}</span>}>
+          <div className="sum-body">
+            {D.summary.map(function (line, i) { return <p key={i}>{line}</p>; })}
+          </div>
+          <div className="sum-stats">
+            <Stat label="Demand" value="$250B+" meta="~4× shares offered" size="sm" />
+            <Stat label="Raise" value="$75B" meta="555.6M shares" size="sm" />
+            <Stat label="Valuation" value="$1.8T" meta="largest IPO on record" size="sm" />
+            <Stat label="Public float" value="~4.3%" meta="of shares outstanding" size="sm" />
+          </div>
+        </Card>
+        <Card title="Aggregated sentiment" actions={<Badge tone="up">Positive lean</Badge>}>
+          <SentimentBar mix={D.aggregate} />
+          <div className="agg-trend">
+            <div className="agg-trend-label">
+              <span className="eyebrow">7-day trend</span>
+              <span className="agg-trend-value tnum">+12 <span className="agg-trend-unit">pts positive share</span></span>
+            </div>
+            <Sparkline data={D.aggregate.trend} width={180} height={44} tone="accent" animate={t.animateCharts} />
+          </div>
+          <p className="src-note">{D.aggregate.note}</p>
+        </Card>
+      </div>
+
+      {/* Source cards */}
+      <div className="src-grid">
+        {D.sources.map(function (s) {
+          return <SourceCard source={s} animate={t.animateCharts} key={s.id} />;
+        })}
+      </div>
+
+      {/* Footer */}
+      <footer className="ft">
+        <p className="ft-disclaimer">{D.disclaimer}</p>
+        <p className="ft-credit">Made with love in NY</p>
+      </footer>
+
+      {/* Tweaks panel */}
+      <TweaksPanel>
+        <TweakSection label="Theme" />
+        <TweakColor label="Accent" value={t.accent}
+          options={["#5b8def", "#3cc9a7", "#d9a84e", "#9b8cf0"]}
+          onChange={function (v) { setTweak("accent", v); }} />
+        <TweakSection label="Motion" />
+        <TweakToggle label="Chart draw-in" value={t.animateCharts}
+          onChange={function (v) { setTweak("animateCharts", v); }} />
+      </TweaksPanel>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
