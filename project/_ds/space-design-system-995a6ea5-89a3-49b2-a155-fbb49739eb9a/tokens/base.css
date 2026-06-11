@@ -1,0 +1,92 @@
+/* ============================================================
+   Space — Base layer
+   Light-touch resets + brand defaults + numeric helpers.
+   Consumers get sensible element defaults for free.
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  font-weight: var(--fw-regular);
+  color: var(--text-body);
+  background: var(--bg-app);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: var(--num-default);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-tight);
+  color: var(--text-strong);
+}
+
+p { margin: 0; }
+
+a {
+  color: var(--space-accent);
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--space-accent-soft);
+  color: var(--text-strong);
+}
+
+/* ---- Numeric helpers --------------------------------------- */
+/* Apply to any element holding aligned figures (tables, stats) */
+.tnum,
+[data-num] {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: var(--num-tabular);
+}
+
+/* Directional value coloring */
+.val-up { color: var(--space-up); }
+.val-down { color: var(--space-down); }
+.val-flat { color: var(--text-secondary); }
+
+/* Overline / eyebrow label */
+.eyebrow {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: var(--fw-medium);
+}
+
+/* ---- Custom scrollbar (dark) ------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--space-ink-600) transparent;
+}
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb {
+  background: var(--space-ink-600);
+  border-radius: var(--radius-full);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover { background: var(--space-line-strong); background-clip: content-box; }

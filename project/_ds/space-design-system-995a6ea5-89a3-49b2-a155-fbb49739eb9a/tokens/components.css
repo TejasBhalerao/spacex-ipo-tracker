@@ -1,0 +1,336 @@
+/* ============================================================
+   Space — Component styles
+   Class-based styling consumed by the React primitives
+   (components/…). Also usable directly as plain classes.
+   Prefix: .sp-
+   ============================================================ */
+
+/* ---- Button ------------------------------------------------ */
+.sp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-body);
+  line-height: 1;
+  padding: 0 var(--sp-4);
+  height: 36px;
+  white-space: nowrap;
+  user-select: none;
+  transition: background var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+}
+.sp-btn:active { transform: scale(0.985); }
+.sp-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.sp-btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.sp-btn--primary {
+  background: var(--space-accent);
+  color: var(--space-accent-fg);
+}
+.sp-btn--primary:hover { background: var(--space-accent-bright); }
+
+.sp-btn--secondary {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--text-strong);
+}
+.sp-btn--secondary:hover {
+  border-color: var(--space-accent-line);
+  background: var(--space-accent-soft);
+}
+
+.sp-btn--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+.sp-btn--ghost:hover {
+  background: var(--surface-raised);
+  color: var(--text-strong);
+}
+
+.sp-btn--danger {
+  background: transparent;
+  border-color: rgba(240, 106, 115, 0.4);
+  color: var(--space-down);
+}
+.sp-btn--danger:hover { background: var(--space-down-soft); }
+
+.sp-btn--sm { height: 28px; padding: 0 var(--sp-3); font-size: var(--fs-body-sm); }
+.sp-btn--lg { height: 44px; padding: 0 var(--sp-5); font-size: var(--fs-body-lg); }
+
+/* ---- Badge ------------------------------------------------- */
+.sp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  height: 20px;
+  padding: 0 var(--sp-2);
+  border-radius: var(--radius-xs);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.04em;
+  font-feature-settings: var(--num-tabular);
+}
+.sp-badge--neutral { background: var(--surface-control); color: var(--text-secondary); }
+.sp-badge--accent { background: var(--space-accent-soft); color: var(--space-accent-bright); }
+.sp-badge--up { background: var(--space-up-soft); color: var(--space-up); }
+.sp-badge--down { background: var(--space-down-soft); color: var(--space-down); }
+.sp-badge--warn { background: var(--space-warn-soft); color: var(--space-warn); }
+.sp-badge--outline {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  color: var(--text-secondary);
+}
+
+/* ---- Card --------------------------------------------------- */
+.sp-card {
+  background: var(--surface-card);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--inset-hairline);
+}
+.sp-card--pad { padding: var(--sp-5); }
+.sp-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  border-bottom: var(--border-width) solid var(--border-soft);
+}
+.sp-card__title {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* ---- Tabs ---------------------------------------------------- */
+.sp-tabs {
+  display: flex;
+  gap: var(--sp-5);
+  border-bottom: var(--border-width) solid var(--border-default);
+}
+.sp-tab {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: var(--sp-3) 0;
+  margin-bottom: -1px;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.sp-tab:hover { color: var(--text-body); }
+.sp-tab[aria-selected="true"] {
+  color: var(--text-strong);
+  border-bottom-color: var(--space-accent);
+}
+
+/* ---- Segmented control (ranges: 1D 1W 1M …) ------------------ */
+.sp-segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--bg-panel);
+  border: var(--border-width) solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+.sp-segmented__item {
+  appearance: none;
+  background: none;
+  border: none;
+  border-radius: var(--radius-xs);
+  padding: var(--sp-1) var(--sp-3);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+  font-feature-settings: var(--num-tabular);
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.sp-segmented__item:hover { color: var(--text-body); }
+.sp-segmented__item[aria-pressed="true"] {
+  background: var(--surface-active);
+  color: var(--text-strong);
+}
+
+/* ---- Input ---------------------------------------------------- */
+.sp-field { display: flex; flex-direction: column; gap: var(--sp-2); }
+.sp-field__label {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+}
+.sp-input {
+  height: 36px;
+  padding: 0 var(--sp-3);
+  background: var(--bg-panel);
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-strong);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-feature-settings: var(--num-tabular);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.sp-input::placeholder { color: var(--text-faint); }
+.sp-input:hover { border-color: var(--space-line-strong); }
+.sp-input:focus {
+  outline: none;
+  border-color: var(--space-accent);
+  box-shadow: 0 0 0 3px var(--space-accent-soft);
+}
+
+/* ---- Select ---------------------------------------------------- */
+.sp-select {
+  appearance: none;
+  height: 36px;
+  padding: 0 var(--sp-7) 0 var(--sp-3);
+  background-color: var(--bg-panel);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238a93a8' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-strong);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+}
+.sp-select:focus {
+  outline: none;
+  border-color: var(--space-accent);
+  box-shadow: 0 0 0 3px var(--space-accent-soft);
+}
+
+/* ---- Switch ---------------------------------------------------- */
+.sp-switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--surface-control);
+  padding: 0;
+  transition: background var(--dur-base) var(--ease-out);
+}
+.sp-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--space-fg-2);
+  transition: transform var(--dur-base) var(--ease-out), background var(--dur-base) var(--ease-out);
+}
+.sp-switch[aria-checked="true"] { background: var(--space-accent); }
+.sp-switch[aria-checked="true"]::after {
+  transform: translateX(16px);
+  background: var(--space-ink-900);
+}
+.sp-switch:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* ---- Stat ---------------------------------------------------- */
+.sp-stat { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+.sp-stat__label {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+}
+.sp-stat__value {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-md);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-tight);
+  color: var(--text-strong);
+  font-feature-settings: var(--num-tabular);
+  line-height: var(--lh-tight);
+}
+.sp-stat--sm .sp-stat__value { font-size: var(--fs-title-md); }
+.sp-stat--lg .sp-stat__value { font-size: var(--fs-display-lg); }
+.sp-stat__meta {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+
+/* ---- Delta ---------------------------------------------------- */
+.sp-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: var(--fw-medium);
+  font-feature-settings: var(--num-tabular);
+}
+.sp-delta--up { color: var(--space-up); }
+.sp-delta--down { color: var(--space-down); }
+.sp-delta--flat { color: var(--text-secondary); }
+.sp-delta__arrow { font-size: 0.85em; }
+
+/* ---- Data table ------------------------------------------------ */
+.sp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-body-sm);
+}
+.sp-table th {
+  text-align: left;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+  padding: var(--sp-2) var(--sp-4);
+  border-bottom: var(--border-width) solid var(--border-default);
+}
+.sp-table td {
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: var(--border-width) solid var(--border-soft);
+  color: var(--text-body);
+  font-feature-settings: var(--num-tabular);
+}
+.sp-table th[data-align="right"], .sp-table td[data-align="right"] { text-align: right; }
+.sp-table tbody tr {
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.sp-table tbody tr:hover { background: var(--surface-raised); cursor: pointer; }
+.sp-table tbody tr:last-child td { border-bottom: none; }
+
+/* ---- Logo lockup ----------------------------------------------- */
+.sp-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--text-strong);
+}
+.sp-logo__word {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 15px;
+  line-height: 1;
+  transform: translateY(0.5px);
+}

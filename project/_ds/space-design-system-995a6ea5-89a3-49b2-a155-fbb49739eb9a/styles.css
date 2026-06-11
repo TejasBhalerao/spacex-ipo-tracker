@@ -1,0 +1,13 @@
+/* ============================================================
+   Space — Design System
+   Global entry point. Consumers link THIS file only.
+   Import order: fonts → tokens → base.
+   ============================================================ */
+
+@import "tokens/fonts.css";
+@import "tokens/colors.css";
+@import "tokens/accents.css";
+@import "tokens/typography.css";
+@import "tokens/spacing.css";
+@import "tokens/base.css";
+@import "tokens/components.css";

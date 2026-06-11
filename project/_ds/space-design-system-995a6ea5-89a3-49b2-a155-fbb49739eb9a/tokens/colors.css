@@ -1,0 +1,75 @@
+/* ============================================================
+   Space — Color tokens
+   Dark, deep-space theme. Cool ink neutrals, single blue accent,
+   restrained finance semantics (up / down). Designed for dense
+   numeric & chart-heavy UI. Not loud, not gaudy.
+   ============================================================ */
+
+:root {
+  /* ---- Base ink scale (deep space → light) ------------------ */
+  --space-ink-900: #05070d; /* void — app backdrop            */
+  --space-ink-850: #080b14; /* base surface                   */
+  --space-ink-800: #0b0f1a; /* panel                          */
+  --space-ink-750: #0f1422; /* card                           */
+  --space-ink-700: #141a2b; /* raised / row hover             */
+  --space-ink-650: #1a2236; /* elevated / active              */
+  --space-ink-600: #232c43; /* hairline-strong / control bg   */
+
+  /* ---- Hairlines / borders --------------------------------- */
+  --space-line: #1a2133;        /* default divider             */
+  --space-line-soft: #131a29;   /* faint divider               */
+  --space-line-strong: #2a3450; /* emphasized border           */
+
+  /* ---- Text scale (cool whites → faint) -------------------- */
+  --space-fg-0: #f4f6fb; /* primary headings / key numbers    */
+  --space-fg-1: #c7cedd; /* body text                         */
+  --space-fg-2: #8a93a8; /* secondary / supporting            */
+  --space-fg-3: #5b657d; /* muted labels / captions           */
+  --space-fg-4: #3a4256; /* faint / disabled                  */
+
+  /* ---- Accent — Orbit Blue --------------------------------- */
+  --space-accent: #5b8def;        /* primary accent            */
+  --space-accent-bright: #7ba6f8; /* hover / glow              */
+  --space-accent-dim: #2a4a8a;    /* pressed / deep            */
+  --space-accent-soft: rgba(91, 141, 239, 0.14); /* tint fill  */
+  --space-accent-line: rgba(91, 141, 239, 0.35); /* tint border*/
+  --space-accent-fg: #06070d;     /* text on accent fill       */
+
+  /* ---- Finance semantics ----------------------------------- */
+  --space-up: #34d39a;            /* gains / positive          */
+  --space-up-soft: rgba(52, 211, 154, 0.13);
+  --space-down: #f06a73;          /* losses / negative         */
+  --space-down-soft: rgba(240, 106, 115, 0.13);
+  --space-warn: #e6b350;          /* caution / pending         */
+  --space-warn-soft: rgba(230, 179, 80, 0.13);
+  --space-info: var(--space-accent);
+
+  /* ---- Data viz ramp (charts, allocations) ----------------- */
+  --space-viz-1: #5b8def; /* accent blue   */
+  --space-viz-2: #34d39a; /* green         */
+  --space-viz-3: #9b8cf0; /* violet        */
+  --space-viz-4: #e6b350; /* gold          */
+  --space-viz-5: #4cc7d4; /* cyan          */
+  --space-viz-6: #f0826a; /* coral         */
+
+  /* ---- Semantic aliases ------------------------------------ */
+  --bg-app: var(--space-ink-900);
+  --bg-base: var(--space-ink-850);
+  --bg-panel: var(--space-ink-800);
+  --surface-card: var(--space-ink-750);
+  --surface-raised: var(--space-ink-700);
+  --surface-active: var(--space-ink-650);
+  --surface-control: var(--space-ink-600);
+
+  --text-strong: var(--space-fg-0);
+  --text-body: var(--space-fg-1);
+  --text-secondary: var(--space-fg-2);
+  --text-muted: var(--space-fg-3);
+  --text-faint: var(--space-fg-4);
+
+  --border-default: var(--space-line);
+  --border-soft: var(--space-line-soft);
+  --border-strong: var(--space-line-strong);
+
+  --focus-ring: var(--space-accent);
+}

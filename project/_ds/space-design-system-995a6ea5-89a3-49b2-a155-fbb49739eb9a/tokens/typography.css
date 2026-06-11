@@ -1,0 +1,56 @@
+/* ============================================================
+   Space — Typography tokens
+   Swiss, tight, minimal. Two families only.
+   - Space Grotesk : wordmark, display headings, hero numerals
+   - Archivo       : everything else (UI, body, tables, data)
+   Numerals: tabular + lining everywhere via feature settings.
+   ============================================================ */
+
+:root {
+  /* ---- Families -------------------------------------------- */
+  --font-display: "Space Grotesk", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Mono fallback only — system mono, no extra webfont shipped */
+  --font-mono: ui-monospace, "SFMono-Regular", "Menlo", monospace;
+
+  /* ---- Feature settings ------------------------------------ */
+  /* Tabular, lining figures for all aligned numeric data       */
+  --num-tabular: "tnum" 1, "lnum" 1; /* @kind font */
+  --num-default: "lnum" 1; /* @kind font */
+
+  /* ---- Weights --------------------------------------------- */
+  --fw-regular: 400; /* @kind font */
+  --fw-medium: 500; /* @kind font */
+  --fw-semibold: 600; /* @kind font */
+  --fw-bold: 700; /* @kind font */
+
+  /* ---- Type scale (px) — minor-third-ish, tightened -------- */
+  --fs-display-xl: 56px; /* hero metric / landing             */
+  --fs-display-lg: 40px; /* page hero number                  */
+  --fs-display-md: 30px; /* section hero                      */
+  --fs-title-lg: 24px;   /* screen title                      */
+  --fs-title-md: 19px;   /* card title                        */
+  --fs-title-sm: 16px;   /* sub-title                         */
+  --fs-body-lg: 15px;    /* comfortable body                  */
+  --fs-body: 14px;       /* default UI body                   */
+  --fs-body-sm: 13px;    /* dense rows                        */
+  --fs-caption: 12px;    /* captions / secondary              */
+  --fs-micro: 11px;      /* labels / eyebrows                 */
+
+  /* ---- Line heights ---------------------------------------- */
+  --lh-tight: 1.05; /* @kind font */
+  --lh-snug: 1.2; /* @kind font */
+  --lh-normal: 1.45; /* @kind font */
+  --lh-relaxed: 1.6; /* @kind font */
+
+  /* ---- Letter spacing -------------------------------------- */
+  --ls-display: -0.02em;  /* large display, slightly tight @kind font */
+  --ls-tight: -0.01em;    /* titles @kind font */
+  --ls-normal: 0em;       /* @kind font */
+  --ls-label: 0.08em;     /* eyebrows / overline labels @kind font */
+  --ls-label-wide: 0.16em; /* @kind font */
+
+  /* ---- Semantic roles -------------------------------------- */
+  --text-eyebrow-size: var(--fs-micro);
+  --text-eyebrow-spacing: var(--ls-label);
+}

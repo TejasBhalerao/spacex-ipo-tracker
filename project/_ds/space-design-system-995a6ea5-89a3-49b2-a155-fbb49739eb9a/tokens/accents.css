@@ -1,0 +1,33 @@
+/* ============================================================
+   Space — Accent themes
+   Orbit Blue is the default accent (see colors.css).
+   Alternates ship as opt-in scopes: set data-accent on <html>
+   or any subtree. e.g. <body data-accent="ion">
+   ============================================================ */
+
+/* Ion — teal/green. Calm, instrument-panel feel. */
+[data-accent="ion"] {
+  --space-accent: #3cc9a7;
+  --space-accent-bright: #62dcbc;
+  --space-accent-dim: #1e6a58;
+  --space-accent-soft: rgba(60, 201, 167, 0.14);
+  --space-accent-line: rgba(60, 201, 167, 0.35);
+}
+
+/* Solar — warm gold. Premium, editorial. */
+[data-accent="solar"] {
+  --space-accent: #d9a84e;
+  --space-accent-bright: #e8bf6f;
+  --space-accent-dim: #7a5c24;
+  --space-accent-soft: rgba(217, 168, 78, 0.14);
+  --space-accent-line: rgba(217, 168, 78, 0.35);
+}
+
+/* Nebula — violet. Softer, more atmospheric. */
+[data-accent="nebula"] {
+  --space-accent: #9b8cf0;
+  --space-accent-bright: #b3a7f5;
+  --space-accent-dim: #4f4490;
+  --space-accent-soft: rgba(155, 140, 240, 0.14);
+  --space-accent-line: rgba(155, 140, 240, 0.35);
+}
